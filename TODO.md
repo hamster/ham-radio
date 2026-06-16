@@ -83,6 +83,16 @@
 
 ## Other TODOs (Unrelated)
 
+### (tr)uSDX — Windows Setup
+- [ ] Install USB drivers (CH340/CH341 or CP210x — confirm which chip the unit uses)
+- [ ] Check for firmware update and flash if needed
+- [ ] Configure wsjtx for (tr)uSDX — rig CAT port, PTT method, audio device
+- [ ] Test FT8 decode and TX
+
+### Bluetooth Headphones — Windows (monitoring only, not TX)
+- [ ] Figure out how to route rig/wsjtx audio to BT headphones while IC-7300 USB audio remains the active audio device for wsjtx TX
+- [ ] Test that BT and IC-7300 USB audio can coexist without Windows switching default devices
+
 ### Pi Pico — DMR Hat
 - [ ] Update firmware/software on Pi Pico with DMR hat
 

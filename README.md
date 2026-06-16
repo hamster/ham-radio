@@ -9,7 +9,7 @@ Working documentation for a portable ham radio and camper setup — hardware con
 ### [TODO.md](TODO.md)
 Hardware inventory and software stack reference, plus a running setup checklist tracking what's installed, configured, and still pending. Covers the EliteDesk server (Wavelog, Home Assistant, GPS/NTP, Docker stack), client software (wsjtx, WLGate, FLrig, GridTracker), and the UMR Ultra telemetry project.
 
-### [SETUP.md](SETUP.md)
+### [FIELD DAY SETUP.md](FIELD%20DAY%20SETUP.md)
 Step-by-step field day setup guide — what to run on the server at arrival, how to update the GPS gridsquare, and how to bring up each client station (Windows/Mac). Includes the full service table for what's running on the server and how to reach it on the local network.
 
 ### [NETWORK.md](NETWORK.md)

@@ -30,15 +30,30 @@ If the gridsquare differs from DN41EH, update:
 
 ## Windows Client
 
+### Drivers
+
+| Rig / Device | Driver | Notes |
+|---|---|---|
+| IC-7300 | [Icom USB driver](https://www.icomjapan.com/support/firmware_driver/2417/) | Covers CAT serial (CP210x) and USB audio for digital modes |
+| (tr)uSDX | [CH341SER.EXE](https://cdn.sparkfun.com/assets/learn_tutorials/8/4/4/CH341SER.EXE) | CAT serial only; USB audio uses Windows built-in USB audio class driver |
+| SDRPlay Uno | SDRPlay API — from sdrplay.com/downloads | Must be installed before any SDR application; includes hardware driver |
+
+**Note on (tr)uSDX firmware:** Firmware is tied to the unit's serial number — see [dl2man.de/3b-trusdx-firmware/](https://dl2man.de/3b-trusdx-firmware/) before flashing. Don't flash a firmware image built for a different unit.
+
+No other drivers needed — GridTracker, WLGate, FLrig, wsjtx, NTP, and JTSync are all pure software.
+
 ### Software to install
-| Software | Purpose |
-|---|---|
-| [FLrig](http://www.w1hkj.com/files/flrig/) | Rig control backend |
-| [wsjtx](https://wsjt.sourceforge.io/wsjtx.html) | FT8 / digital modes |
-| [GridTracker](https://gridtracker.org) | DX map alongside wsjtx |
-| [WLGate](https://github.com/wavelog/WaveLogGate) | CAT + wsjtx → Wavelog bridge |
-| [Meinberg NTP](https://www.meinbergglobal.com/english/sw/ntp.htm) | Accurate time sync (required for FT8) |
-| [JTSync](https://www.dxshell.com/jtsync.html) | Fallback time sync using wsjtx decoded FT8 signals — use if NTP unavailable. Also supports manual clock offset to compensate for a remote station that is poorly synced, useful for completing a QSO with a station others are missing. |
+| Software | Version | Installer |
+|---|---|---|
+| FLrig | 2.0.10 | [flrig-2.0.10_setup.exe](https://www.w1hkj.org/files/flrig/flrig-2.0.10_setup.exe) |
+| SDRuno | latest | from sdrplay.com/sdruno — SDRPlay's own SDR application; install SDRPlay API first |
+| wsjtx | 3.0.1 | [wsjtx-3.0.1-win64.exe](https://sourceforge.net/projects/wsjt/files/wsjtx-3.0.1/wsjtx-3.0.1-win64.exe) |
+| GridTracker | 2.260613.0 | [GridTracker2-2.260613.0-setup.exe](https://download2.gridtracker.org/GridTracker2-2.260613.0-setup.exe) |
+| WLGate | 2.0.5 | [WavelogGate-windows-amd64-x64.exe](https://github.com/wavelog/WaveLogGate/releases/download/v2.0.5/WavelogGate-windows-amd64-x64.exe) |
+| Meinberg NTP | 4.2.8p18a2 | [ntp-4.2.8p18a2-win32-setup.exe](https://www.meinbergglobal.com/download/ntp/windows/ntp-4.2.8p18a2-win32-setup.exe) |
+| JTSync | latest | [JTSyncSetup64.zip](https://www.dxshell.com/downloads/JTSyncSetup64.zip) |
+
+**Note on wsjtx + Wavelog:** wsjtx 3.x supports native Wavelog logging, but we use WLGate instead — it decouples rig control from logging and makes swapping radios easier.
 
 ### Configuration
 
