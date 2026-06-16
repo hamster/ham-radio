@@ -81,6 +81,13 @@ No other drivers needed — GridTracker, WLGate, FLrig, wsjtx, NTP, and JTSync a
 - ✅ Enable logged contact ADIF broadcast
 - Secondary server: `127.0.0.1`, port `2333` (for WLGate)
 
+#### wsjtx — Colors tab (GridTracker)
+- ✅ Show DXCC, grid, continent, CQ/ITU zone colors — GridTracker reads these to highlight worked/confirmed entities on the map
+
+#### GridTracker
+- Settings → Logging → LoTW: enter LoTW username and password to enable real-time upload and confirmation lookups
+- Settings → Network: confirm UDP listener port matches wsjtx primary UDP (`2237`)
+
 #### WLGate
 - Wavelog URL: `http://192.168.105.20/index.php`
 - API Key: *(get from Wavelog Admin → API Keys)*
@@ -127,3 +134,11 @@ Each account needs:
 - API key (Admin → API Keys, or operator generates their own)
 
 All operators log to station profile **W7DSW (Weber Memorial)**, station ID **2**.
+
+---
+
+## Useful Resources
+
+| Site | Purpose |
+|------|---------|
+| [pskreporter.info](https://pskreporter.info) | Propagation reports — see where your signal is being heard in real time |

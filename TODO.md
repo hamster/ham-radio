@@ -70,7 +70,7 @@
 - [x] Station location configured — W7DSW, DN41EH, Weber County UT
 - [x] Set up WLGate + FLrig on Windows laptop (IC-7300 CAT + wsjtx auto-logging)
 - [x] Test voice contact entry from Windows PC browser on LAN
-- [ ] Test voice contact entry from Mac browser on LAN
+- [x] Test voice contact entry from Mac browser on LAN
 - [x] Test FT8 auto-logging from wsjtx via WLGate
 - [ ] Set up WLGate on Mac
 
