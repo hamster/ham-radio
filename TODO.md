@@ -5,6 +5,15 @@
 - UMR Ultra telemetry logging
 - On LAN via Ubiquiti UMR Ultra
 
+### Raspberry Pi 3 — WFView Server
+- Ubuntu Server (headless)
+- WFView server connected to IC-7300 via USB
+- Windows client connects over LAN for remote rig control and audio
+
+### Power
+- See [POWER.md](POWER.md) for full electrical system reference
+- **New 20A outlet** on opposite side of trailer — dedicated breaker installed; fed by Victron AC out 2
+
 ### Network
 - Ubiquiti UniFi Mobile Router (UMR Ultra)
 
@@ -24,16 +33,28 @@
 | NTP server | chrony | GPS-disciplined; serves LAN on 192.168.105.20; local stratum 10 fallback |
 | Router telemetry | Python + UniFi REST API | SQLite log of latency, RSSI, cell network, data used |
 
-### Client Software (Windows / Mac)
+### Client Software (Windows — Field Day operating config)
 | Component | Tool | Notes |
 |---|---|---|
-| Rig CAT + wsjtx logging | [WLGate](https://github.com/wavelog/WaveLogGate) | Connects FLrig → Wavelog; receives wsjtx UDP on port 2333 |
-| Rig control backend | FLrig | IC-7300 on Windows via localhost:12345 |
+| Rig CAT + voice logging | [WLGate](https://github.com/wavelog/WaveLogGate) | Connects FLrig → Wavelog; receives wsjtx UDP on port 2333; auto-logs rig freq/mode on voice QSOs |
+| Rig control backend | FLrig | IC-7300 direct USB/COM on Windows; localhost:12345 |
 | Digital modes | wsjtx | Primary UDP → GridTracker (2237); secondary UDP → WLGate (2333) |
 | DX mapping | GridTracker | Listens on wsjtx primary UDP port 2237 |
 
+### Client Software (Windows — wfview remote access, for testing)
+| Component | Tool | Notes |
+|---|---|---|
+| Rig control backend | hamlib (rigctld via wfview) | wfview exposes rigctld on localhost:4533; only one client at a time |
+| Audio routing | VB-Cable | Routes wfview audio output → wsjtx input |
+| Digital modes | wsjtx | Direct Wavelog posting; UDP → GridTracker (2237) |
+
 
 ## Setup Checklist
+
+### Power — Victron / New Outlet
+- [x] Install dedicated 20A breaker for new outlet
+- [x] Run wiring and install 20A outlet on opposite side of trailer
+- [ ] Verify Victron AC out 2 is active and feeding the new outlet (check Victron config / CerboGX)
 
 ### GPS — EliteDesk (Ubuntu)
 - [x] Purchase USB GPS receiver — VK-162 (UBX-G7020KT)
@@ -73,15 +94,46 @@
 - [x] Test voice contact entry from Mac browser on LAN
 - [x] Test FT8 auto-logging from wsjtx via WLGate
 - [ ] Set up WLGate on Mac
+- [ ] Test full Field Day chain: IC-7300 direct USB → FLrig → wsjtx → WLGate → Wavelog (voice QSO auto-logging)
 
 ### UMR Ultra Telemetry — EliteDesk (Ubuntu)
 - [x] Confirm UniFi OS firmware version on UMR Ultra — 1.17.11
 - [x] Investigate whether REST API exposes cellular stats — YES, see [UMR-TELEMETRY.md](UMR-TELEMETRY.md)
-- [ ] Capture login flow from browser dev console to enable automated auth
-- [ ] Write Python script to poll `/overview` (InfoHighDump) and log to SQLite
-- [ ] Add systemd service to run every 60 seconds
+- [x] Capture auth flow — reverse-engineered from JS bundle; Bearer token via `/ubus/call/session` (username hardcoded `ui`); data at `/ubus/call/uimqtt`; see [UMR/README.md](UMR/README.md)
+- [x] Write Python polling script — [UMR/umr_logger.py](UMR/umr_logger.py); logs to CSV; `InfoHighDump` + `InfoClientDump` + `GetSimProfile`
+- [ ] Test umr_logger.py live against UMR (need UMR password; verify InfoClientDump and GetSimProfile field names)
+- [ ] Add systemd service to run umr_logger.py on campmeow at boot
+- [ ] Build Home Assistant custom component (HACS) for UMR sensors
 
 ## Other TODOs (Unrelated)
+
+### WFView — RPi3 Server (IC-7300 remote access)
+- [x] Install Ubuntu Server on RPi3
+- [x] Build and install WFView from source using [fullbuild-wfview.sh](https://gitlab.com/eliggett/scripts/-/blob/master/fullbuild-wfview.sh) — handles deps (Qt5, Opus, PortAudio, RtAudio), clone, compile, and install — note: `librtaudio6` is `librtaudio7` on RPi OS Bookworm; install manually before running script
+- [x] Connect IC-7300 via USB; confirm serial port (`ls /dev/ttyUSB*`) — enumerates as `/dev/ttyUSB0`
+- [x] Configure WFView: Radio → IC-7300, `/dev/ttyUSB0`, 19200 baud — note: enable CI-V Transceive on the radio (MENU → SET → Connectors → CI-V → CI-V Transceive = ON), CI-V address 94h
+- [x] Configure WFView audio: USB Audio CODEC (card 2) for both input and output
+- [x] Enable WFView server mode (Settings → Server)
+- [x] Set server port, username, and password
+- [x] Build and install wfserver (headless companion binary) — separate build from same source tree: `mkdir ~/wfserver-build && cd ~/wfserver-build && qmake ../wfview--*/wfserver.pro && make -j2 && sudo make install`, then `wfserver --setup` for initial config
+- [x] Configure wfserver to run at boot (systemd service) — ALSA/Jack warnings in log are harmless noise
+- [x] Install WFView on Windows client
+- [x] Connect Windows WFView to RPi3 server IP
+- [x] Test audio RX and TX over network
+- [x] Test CAT/rig control over network
+- [x] Enable RigCtld in Windows WFView client (Settings → Enable RigCtld, port 4533) — exposes local rigctld on localhost:4533; only one client at a time
+- [x] Install VB-Cable; route wfview audio output → VB-Cable input → wsjtx audio input
+- [x] Configure wsjtx: rig = Hamlib NET rigctl, host = localhost, port 4533; direct Wavelog posting enabled
+- [x] Test wfview → hamlib → wsjtx → Wavelog chain (FLrig was a bust; hamlib works)
+
+### Remote Rig Test — IC-7300 in camper via Tailscale
+Goal: validate the full wfview remote stack with IC-7300 in the camper, operated from home lab over Tailscale — for integration testing only, not Field Day operating.
+- [ ] Move IC-7300 to camper, connect to RPi3 WFView server via USB
+- [ ] Confirm wfserver is running and RPi3 is reachable on campmeow network (192.168.105.x)
+- [ ] Connect Windows WFView client from home lab over Tailscale (RPi3 Tailscale IP or subnet route via campmeow)
+- [ ] Confirm audio RX and rig control work end-to-end over Tailscale
+- [ ] Test wsjtx decode with VB-Cable audio routing
+- [ ] Test Wavelog logging (direct posting from wsjtx)
 
 ### (tr)uSDX — Windows Setup
 - [ ] Install USB drivers (CH340/CH341 or CP210x — confirm which chip the unit uses)
@@ -96,6 +148,10 @@
 ### Pi Pico — DMR Hat
 - [ ] Update firmware/software on Pi Pico with DMR hat
 
+## Field Day Prep — Non-Technical
+
+- [ ] Write and laminate voice exchange reference cards to place next to the radio — example of a complete Field Day QSO exchange (callsign, category, section)
+
 ## Notes
 
 - Operating location: Weber Memorial Park near Causey Reservoir, east of Ogden UT — Weber County, ARRL section UT, gridsquare DN41EH
@@ -105,7 +161,7 @@
 - **NTP**: chrony uses GPS as primary; falls back to pool.ntp.org if internet available; falls back to local hardware clock at stratum 10 if offline — point all LAN clients at 192.168.105.20
 - The UMR Ultra's cell module does not expose a GPS/location API; use the USB GPS dongle instead
 - UMR Ultra local API: `POST https://192.168.105.1/overview` with `{"jsonrpc":"2.0","method":"InfoHighDump","params":{}}` returns signal, data usage, latency, and client stats — requires browser session auth; see [UMR-TELEMETRY.md](UMR-TELEMETRY.md)
-- UMR Ultra is operational; needs external antenna and better data plan before field day
+- UMR Ultra is operational; US Mobile SIM active (pooled plan); still needs Wilson high-gain antenna before field day
 - Camper network architecture: UMR Ultra (cell/wifi WAN) → Site Magic VPN to home UDM Pro; Tailscale overlaid for reliable HA-to-HA connectivity regardless of WAN type
 - **Tailscale subnet routing**: campmeow runs `tailscale up --advertise-routes=192.168.105.0/24 --accept-routes`; home UDM Pro runs `tailscale up --advertise-routes=192.168.10.0/24 --accept-routes`; both subnets approved in Tailscale admin. `--accept-routes` is required on BOTH ends — without it the return path for cross-subnet traffic is missing.
 - IKEA Thread devices are on campmeow fabric only — home HA controls them via Remote HA integration over Tailscale, not direct Thread

@@ -18,6 +18,9 @@ Camper network architecture: UMR Ultra router/firewall, WAN options (cell via US
 ### [SATELLITE.md](SATELLITE.md)
 Satellite tracking setup — NOAA APT weather satellite reception on 137 MHz via RTL-SDR and rotator dish. Covers hardware status (rotator dish currently not operational), satdump software stack, target satellites with frequencies, and the full setup checklist.
 
+### [POWER.md](POWER.md)
+Camper electrical system reference — 24V LiFePO4 battery bank, Victron inverter/charger (AC out 1 + 2), 24→12V converter, 1,500W roof solar + portable ground array, CerboGX monitoring.
+
 ### [UMR-TELEMETRY.md](UMR-TELEMETRY.md)
 Discovery notes on the UMR Ultra's local JSON-RPC API (`InfoHighDump` endpoint) — how to authenticate, what telemetry fields are available, and the plan to log cell signal, data usage, and latency to SQLite via a Python poller.
 

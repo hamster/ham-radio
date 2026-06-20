@@ -1,0 +1,14 @@
+#ltr-table { font-size: 1.2em; border-collapse: collapse; }
+#ltr-table td { text-align: center; border: 1px solid #aaa; padding: 6px 14px; }
+#ltr-table td:empty { border: none; }
+#ltr-table td:nth-child(odd) { font-size: 1.5em; font-weight: bold; }
+#ltr-table td:nth-child(2), #ltr-table td:nth-child(4) { border-right: 2px solid #666; padding-right: 20px; }
+#ltr-table td:nth-child(3), #ltr-table td:nth-child(5) { padding-left: 20px; }
+
+#num-table { font-size: 1.2em; border-collapse: collapse; }
+#num-table td { text-align: center; border: 1px solid #aaa; padding: 6px 14px; }
+#num-table td:nth-child(odd) { font-size: 1.5em; font-weight: bold; }
+#num-table td:nth-child(2) { border-right: 2px solid #666; padding-right: 20px; }
+#num-table td:nth-child(3) { padding-left: 20px; }
+
+p { text-align: center; }

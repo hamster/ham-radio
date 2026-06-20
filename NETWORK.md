@@ -8,9 +8,11 @@
 - Home network (for reference): **192.168.10.0/24**
 
 ### WAN — Cell
-- **US Mobile SIM** (Verizon network) — replacing expired EIOTCLUB SIM
-- **Wilson high-gain antenna** for cell signal (to be installed)
+- **US Mobile SIM** (Verizon network) ✅ installed and working — pooled data plan; unlimited plan did not work
+  - ⚠️ SIM required activation in a regular cell phone before the UMR would accept it; if SIM acts dead in UMR, pop it in a phone first
+- **Wilson high-gain antenna** for cell signal — ordered, pending installation
 - **Wilson Electronics 5-band IOT booster** connected to one UMR antenna port — drops UMR to single antenna channel when in use
+- **Starlink** — under consideration as backup WAN; would rent for Field Day weekend
 
 ### WAN — Home WiFi (when parked in yard)
 - UMR Ultra joins home **'<home net>' 2.4GHz** network as WAN
@@ -35,8 +37,10 @@ All other clients connect via WiFi.
 - Mac: no native metered setting; rely on user discipline or UMR rate limiting
 
 ## Open Items
-- [ ] Install US Mobile SIM in UMR Ultra
-- [ ] Install Wilson high-gain cell antenna
+- [x] Install US Mobile SIM in UMR Ultra (pooled plan; activate in phone first if UMR doesn't pick it up)
+- [ ] Install Wilson high-gain cell antenna (ordered)
+- [ ] Test cell signal at campground location (may drive up this weekend)
+- [ ] Decide: rent Starlink for Field Day weekend as WAN backup
 - [ ] Source SMA → RP-SMA adapter for MobileMark WiFi antenna
 - [ ] Install MobileMark antenna on roof
 - [ ] Decide: UMR bandwidth throttling policy for WiFi clients on cell
